@@ -1,0 +1,43 @@
+﻿@page "/foodmenu"
+@layout ProductLayout
+
+@using Workshop8.models
+@using Workshop8.Components
+<h2>Food Menu</h2>
+
+<!-- Buttons for sorting -->
+<div class="mb-3">
+    <button class="btn btn-primary m-1" @onclick="SortByPrice">Sort by Price</button>
+    <button class="btn btn-secondary m-1" @onclick="SortByName">Sort by Name</button>
+</div>
+
+<!-- Display the items -->
+<div class="d-flex flex-wrap">
+    @foreach (var item in Items)
+    {
+        <ItemCard Name="@item.Name" Ingredients="@item.Ingredients" Price="@item.Price" />
+    }
+</div>
+
+@code {
+    private List<Item> Items = new List<Item>
+    {
+        new Item { Name = "Burger", Ingredients = "Bun, Patty, Lettuce, Tomato", Price = 5.99m },
+        new Item { Name = "Pizza", Ingredients = "Cheese, Tomato Sauce, Olives", Price = 8.99m },
+        new Item { Name = "Pasta", Ingredients = "Penne, Tomato Sauce, Basil", Price = 7.49m },
+        new Item { Name = "Salad", Ingredients = "Lettuce, Tomato, Cucumber, Olive Oil", Price = 4.99m },
+        new Item { Name = "Sandwich", Ingredients = "Bread, Cheese, Ham, Lettuce", Price = 3.99m }
+    };
+
+    // Sort by price ascending
+    private void SortByPrice()
+    {
+        Items = Items.OrderBy(i => i.Price).ToList();
+    }
+
+    // Sort by name alphabetically
+    private void SortByName()
+    {
+        Items = Items.OrderBy(i => i.Name).ToList();
+    }
+}

@@ -1,0 +1,41 @@
+﻿@page "/calculator"
+@layout ProductLayout
+
+<h2>Simple Calculator</h2>
+
+<div class="mb-2">
+    <input type="number" @bind="Number1" placeholder="Enter first number" class="form-control" />
+</div>
+<div class="mb-2">
+    <input type="number" @bind="Number2" placeholder="Enter second number" class="form-control" />
+</div>
+
+<div class="mb-2">
+    <button class="btn btn-primary m-1" @onclick="Add">Add</button>
+    <button class="btn btn-success m-1" @onclick="Subtract">Subtract</button>
+    <button class="btn btn-warning m-1" @onclick="Multiply">Multiply</button>
+    <button class="btn btn-danger m-1" @onclick="Divide">Divide</button>
+</div>
+
+<h4>Result: @Result</h4>
+
+@code {
+    // Variables bound to input fields
+    private double Number1 { get; set; }
+    private double Number2 { get; set; }
+
+    // Result variable
+    private string Result { get; set; } = string.Empty;
+
+    // Button event handlers
+    private void Add() => Result = (Number1 + Number2).ToString();
+    private void Subtract() => Result = (Number1 - Number2).ToString();
+    private void Multiply() => Result = (Number1 * Number2).ToString();
+    private void Divide()
+    {
+        if (Number2 != 0)
+            Result = (Number1 / Number2).ToString();
+        else
+            Result = "Cannot divide by zero!";
+    }
+}

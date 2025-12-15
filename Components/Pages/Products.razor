@@ -1,0 +1,23 @@
+﻿@page "/products"
+@layout ProductLayout
+@using Workshop8.models
+
+<h2>Products</h2>
+
+<div class="d-flex flex-wrap">
+    @foreach (var product in products)
+    {
+        <ProductCard Product="product" />
+    }
+</div>
+
+@code {
+    private List<Product> products = new List<Product>
+    {
+        new Product { Name = "Laptop", Price = 49.99m, Likes = 25, ImageUrl = "images/Laptop.jpg" },
+        new Product { Name = "Tablet", Price = 149.99m, Likes = 40, ImageUrl = "images/Tablet.jpg" },
+        new Product { Name = "Mobile phone", Price = 499.99m, Likes = 55, ImageUrl = "images/Mobile.jpg"  },
+        new Product { Name = "computer", Price = 29.99m, Likes = 18, ImageUrl = "images/Computer.jpg" },
+        new Product { Name = "Airpods", Price = 99.99m, Likes = 30, ImageUrl = "images/Airpods.jpg" }
+    };
+}

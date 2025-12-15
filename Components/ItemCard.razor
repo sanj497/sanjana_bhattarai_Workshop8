@@ -1,0 +1,12 @@
+﻿@* ItemCard.razor *@
+<div class="card m-2 p-3" style="width: 18rem; border: 2px solid #007bff; border-radius: 10px;">
+    <h5 class="card-title">@Name</h5>
+    <p class="card-text"><strong>Ingredients:</strong> @Ingredients</p>
+    <p class="card-text"><strong>Price:</strong> $@Price</p>
+</div>
+
+@code {
+    [Parameter] public required string Name { get; set; }
+    [Parameter] public required string Ingredients { get; set; }
+    [Parameter] public required decimal Price { get; set; }
+}
